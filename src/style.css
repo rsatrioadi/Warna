@@ -51,28 +51,19 @@ input[type="color"] {
 
 /* One grid for the whole board: the 5x9 swatch block plus the three marker
    chips all live in the same 6x11 track system, so nothing can drift out of
-   alignment. Swatch cells are placed explicitly by app.js. */
+   alignment. Cells are separated by a 2px gap (the page background shows
+   through) instead of borders. Swatch cells are placed explicitly by app.js. */
 .board {
   display: grid;
   grid-template-columns: repeat(6, var(--cell));
   grid-template-rows: repeat(11, var(--cell));
+  gap: 2px;
   width: fit-content;
-}
-
-/* Crisp outer border of the swatch block, drawn on top of the edge cells. */
-.frame {
-  grid-area: 2 / 1 / 11 / 6;
-  border: 1px solid var(--line);
-  pointer-events: none;
-  z-index: 1;
 }
 
 .cell {
   appearance: none;
-  /* top+left only: each interior line is drawn once (1px); the .frame closes
-     the right and bottom edges of the block. */
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  border: 0;
   padding: 0;
   font: inherit;
   font-size: 15px;
