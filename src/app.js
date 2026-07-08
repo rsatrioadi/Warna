@@ -51,8 +51,6 @@
         cell.title = cellHex;
         if (row === 4 && col === 0) {
           cell.classList.add('cell-x');
-          cell.textContent = 'x';
-          cell.style.color = luminance(rgb) > 0.5 ? '#000' : '#fff';
         }
         grid.appendChild(cell);
       }

@@ -49,14 +49,17 @@ input[type="color"] {
   cursor: pointer;
 }
 
-/* Board: chips sit outside the grid like the mock */
+/* Board: 6x11 grid — chips occupy the extra top/bottom/right tracks,
+   so they share the exact size and rhythm of the swatch cells */
 .board {
-  position: relative;
-  padding: var(--cell) var(--cell) var(--cell) 0;
+  display: grid;
+  grid-template-columns: repeat(6, var(--cell));
+  grid-template-rows: repeat(11, var(--cell));
   width: fit-content;
 }
 
 .grid {
+  grid-area: 2 / 1 / 11 / 6;
   display: grid;
   grid-template-columns: repeat(5, var(--cell));
   grid-auto-rows: var(--cell);
@@ -86,29 +89,23 @@ input[type="color"] {
 }
 
 .chip {
-  position: absolute;
-  width: var(--cell);
-  height: var(--cell);
   border: 2px solid #000;
 }
 
 .chip-black {
   background: #000;
-  top: 0;
-  left: 0;
+  grid-area: 1 / 1;
 }
 
 .chip-white {
   background: #fff;
-  bottom: 0;
-  left: 0;
+  grid-area: 11 / 1;
 }
 
 .chip-gray {
   background: #808080;
-  right: 0;
-  /* aligned with row 5 (the X row) */
-  top: calc(var(--cell) * 5);
+  /* the X row */
+  grid-area: 6 / 6;
 }
 
 .toast {
