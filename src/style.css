@@ -52,7 +52,7 @@ input[type="color"] {
 /* Board: chips sit outside the grid like the mock */
 .board {
   position: relative;
-  padding: calc(var(--cell) * 0.75) calc(var(--cell) * 0.9) calc(var(--cell) * 0.75) 0;
+  padding: var(--cell) var(--cell) var(--cell) 0;
   width: fit-content;
 }
 
@@ -87,8 +87,8 @@ input[type="color"] {
 
 .chip {
   position: absolute;
-  width: calc(var(--cell) * 1.1);
-  height: calc(var(--cell) * 0.72);
+  width: var(--cell);
+  height: var(--cell);
   border: 2px solid #000;
 }
 
@@ -107,8 +107,8 @@ input[type="color"] {
 .chip-gray {
   background: #808080;
   right: 0;
-  /* vertically centered on row 5 (the X row) */
-  top: calc(var(--cell) * 0.75 + var(--cell) * 4.5 - var(--cell) * 0.36);
+  /* aligned with row 5 (the X row) */
+  top: calc(var(--cell) * 5);
 }
 
 .toast {
