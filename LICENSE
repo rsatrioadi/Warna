@@ -1,0 +1,25 @@
+Warna — mixbox color mixing grid
+Copyright (c) 2026 Satrio (r.satrioadi@gmail.com)
+
+This project is licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+
+You are free to share and adapt this work for NON-COMMERCIAL purposes,
+provided you give appropriate attribution. Full license text:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+The non-commercial restriction is required for compatibility with the
+bundled mixbox library (see below). Warna's own source code cannot be
+offered under a more permissive license as long as it is distributed
+together with mixbox.
+
+===============================================================================
+Third-party software
+===============================================================================
+
+mixbox v2.0.0 (src/vendor/mixbox.js)
+  Copyright (c) 2022 Secret Weapons
+  Authors: Sarka Sochorova and Ondrej Jamriska
+  License: CC BY-NC 4.0 — see src/vendor/MIXBOX-LICENSE for the full text.
+  Non-commercial use only. For a commercial license of mixbox, contact:
+  mixbox@scrtwpns.com

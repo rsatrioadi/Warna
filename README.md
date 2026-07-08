@@ -38,3 +38,8 @@ frontend build step — Tauri bundles the `src/` folder as-is.
 
 > ⚠️ mixbox is licensed **CC BY-NC 4.0** — free for non-commercial use only.
 > For commercial use, contact mixbox@scrtwpns.com.
+
+## License
+
+The whole project is licensed **CC BY-NC 4.0** (see [LICENSE](LICENSE)), matching
+the bundled mixbox library's non-commercial terms.
