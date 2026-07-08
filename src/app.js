@@ -6,7 +6,7 @@
   var WHITE = [255, 255, 255];
   var GRAY = [128, 128, 128];
 
-  var grid = document.getElementById('grid');
+  var board = document.getElementById('board');
   var picker = document.getElementById('picker');
   var toast = document.getElementById('toast');
   var toastTimer = null;
@@ -37,7 +37,8 @@
 
   function render(hex) {
     var base = hexToRgb(hex);
-    grid.textContent = '';
+    // Remove previous swatches only; keep the chips and frame.
+    board.querySelectorAll('.cell').forEach(function (el) { el.remove(); });
 
     columnColors(base).forEach(function (rowBase, row) {
       for (var col = 0; col < 5; col++) {
@@ -47,18 +48,16 @@
         cell.type = 'button';
         cell.className = 'cell';
         cell.style.background = cellHex;
+        cell.style.gridColumn = String(col + 1);
+        cell.style.gridRow = String(row + 2);
         cell.dataset.hex = cellHex;
         cell.title = cellHex;
         if (row === 4 && col === 0) {
           cell.classList.add('cell-x');
         }
-        grid.appendChild(cell);
+        board.appendChild(cell);
       }
     });
-  }
-
-  function luminance(rgb) {
-    return (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
   }
 
   function copyFallback(text) {
@@ -75,11 +74,13 @@
     }
   }
 
-  function copyText(text) {
+  async function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () {
-        return copyFallback(text);
-      });
+      try {
+        return await navigator.clipboard.writeText(text);
+      } catch {
+        return await copyFallback(text);
+      }
     }
     return copyFallback(text);
   }
@@ -91,7 +92,7 @@
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1400);
   }
 
-  grid.addEventListener('click', function (e) {
+  board.addEventListener('click', function (e) {
     var cell = e.target.closest('.cell');
     if (!cell) return;
     copyText(cell.dataset.hex).then(function () {

@@ -49,8 +49,9 @@ input[type="color"] {
   cursor: pointer;
 }
 
-/* Board: 6x11 grid — chips occupy the extra top/bottom/right tracks,
-   so they share the exact size and rhythm of the swatch cells */
+/* One grid for the whole board: the 5x9 swatch block plus the three marker
+   chips all live in the same 6x11 track system, so nothing can drift out of
+   alignment. Swatch cells are placed explicitly by app.js. */
 .board {
   display: grid;
   grid-template-columns: repeat(6, var(--cell));
@@ -58,18 +59,20 @@ input[type="color"] {
   width: fit-content;
 }
 
-.grid {
+/* Crisp outer border of the swatch block, drawn on top of the edge cells. */
+.frame {
   grid-area: 2 / 1 / 11 / 6;
-  display: grid;
-  grid-template-columns: repeat(5, var(--cell));
-  grid-auto-rows: var(--cell);
   border: 1px solid var(--line);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .cell {
   appearance: none;
-  border: 1px solid var(--line);
-  margin: 0 -1px -1px 0;
+  /* top+left only: each interior line is drawn once (1px); the .frame closes
+     the right and bottom edges of the block. */
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
   padding: 0;
   font: inherit;
   font-size: 15px;
@@ -79,13 +82,13 @@ input[type="color"] {
 .cell:hover {
   outline: 2px solid #fff;
   outline-offset: -3px;
+  z-index: 2;
 }
 
 .cell-x {
   outline: 2px solid var(--line);
   outline-offset: -2px;
-  text-align: left;
-  padding-left: 6px;
+  z-index: 2;
 }
 
 .chip {
